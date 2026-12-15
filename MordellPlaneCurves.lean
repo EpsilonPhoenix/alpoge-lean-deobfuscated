@@ -4,9 +4,30 @@ import MordellPlaneCurves.Reduction
 import MordellPlaneCurves.PoleClearing
 import MordellPlaneCurves.BranchLocus
 import MordellPlaneCurves.ModelAssembly
+import MordellPlaneCurves.FunctionFieldPlaces
+import MordellPlaneCurves.DiffOpPolyApprox
+import MordellPlaneCurves.FunctionFieldDivisors
+import MordellPlaneCurves.FunctionFieldMorphisms
+import MordellPlaneCurves.ValuationCore
+import MordellPlaneCurves.DerivativeExpansion
+import MordellPlaneCurves.HouseBounds
+import MordellPlaneCurves.AlgRelHelpers1
+import MordellPlaneCurves.AlgRelHelpers2
+import MordellPlaneCurves.AlgebraicRelation
+import MordellPlaneCurves.GoodElementHelpers
+import MordellPlaneCurves.GoodElementReduction
 import MordellPlaneCurves.Arith.PolynomialHeights
 import MordellPlaneCurves.Arith.NumberFieldHeights
 import MordellPlaneCurves.Arith.WeightedHomogeneous
+import MordellPlaneCurves.Arith.ModelSpecs
+import MordellPlaneCurves.Arith.WronskianBounds
+import MordellPlaneCurves.Arith.ResultantBounds
+import MordellPlaneCurves.Arith.WittModelSpecs
+import MordellPlaneCurves.Arith.WeightedBivariate
+import MordellPlaneCurves.Arith.WittDepthTwo
+import MordellPlaneCurves.Arith.SmoothPlaneShear
+import MordellPlaneCurves.Arith.SmoothPlaneForms
+import MordellPlaneCurves.Arith.SmoothPlaneHeights
 
 /-!
 # Effective Mordell for Plane Curves
@@ -53,5 +74,25 @@ theorem mordell_plane_curves_of_geometry_and_arithmetic
   mordell_plane_curves_of_model_and_arithmetic
     (weighted_model_of_auxiliary_results hInt hRam hGood hRel hGen data_of_norm_denominator_bound)
     hArith
+
+/-- Sharper reduction discharging `FunctionFieldOverPlacesProp`, `DerivativeExpansionProp`,
+`DiffOpIntegralityProp`, `DiffOpPolyApproxProp`, `GoodElementReductionProp`,
+`AlgebraicRelationProp`, `ResultantDegreeBoundProp`, and `ChangeOfModelReductionProp`, leaving
+strictly three geometric inputs (`IntegralModelExistenceProp`, `ModelRamificationProp`,
+`GenusDerivativeProp`) and `ArithmeticHeightProp` for `Statements.MordellPlaneCurves.Statement`. -/
+theorem mordell_plane_curves_of_three_geometry_and_arithmetic
+    (hInt : IntegralModelExistenceProp)
+    (hRam : ModelRamificationProp)
+    (hGen : GenusDerivativeProp)
+    (hArith : ArithmeticHeightProp) :
+    MordellPlaneCurvesStatement :=
+  mordell_plane_curves_of_geometry_and_arithmetic hInt hRam
+    (good_element_reduction
+      function_field_over_places
+      derivative_expansion
+      (pole_clearing_of_local_derivative derivative_expansion)
+      hRam
+      diff_op_poly_approx)
+    algebraic_relation hGen hArith
 
 end MordellPlaneCurvesReading
