@@ -16,6 +16,9 @@ name = "EffectiveRoth"
 name = "MordellPlaneCurves"
 
 [[lean_lib]]
+name = "EffectiveSubspace"
+
+[[lean_lib]]
 name = "ReadingLibrary"
 srcDir = "Edition"
 roots = [
