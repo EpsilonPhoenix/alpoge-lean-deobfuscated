@@ -13,6 +13,9 @@ name = "RationalAbc"
 name = "EffectiveRoth"
 
 [[lean_lib]]
+name = "MordellPlaneCurves"
+
+[[lean_lib]]
 name = "ReadingLibrary"
 srcDir = "Edition"
 roots = ["P", "Q", "R", "Statements", "Roots"]
