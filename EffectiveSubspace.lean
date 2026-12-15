@@ -2,6 +2,9 @@ import EffectiveSubspace.Basic
 import EffectiveSubspace.SeriesBounds
 import EffectiveSubspace.WittAuxiliary
 import EffectiveSubspace.Reduction
+import EffectiveSubspace.SubspaceWittSetup
+import EffectiveSubspace.SubspaceBranchA
+import EffectiveSubspace.SubspaceBranchB
 
 /-!
 # Standalone Reading Edition of Effective Subspace Theorem (Part 1: Foundation)

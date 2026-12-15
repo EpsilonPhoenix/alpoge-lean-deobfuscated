@@ -28,6 +28,10 @@ THEOREMS = [
     "relativeLogHeight_pos",
     "subspace_core_of_specs",
     "effective_subspace_of_core",
+    "auxUnitPower_le_auxTotalShiftBound",
+    "volumeFilteredExcessReduction",
+    "volumeFilteredNormalized_of_unitForm_specs",
+    "volumeFilteredNormalizedReduction",
 ]
 
 AUDIT = (
